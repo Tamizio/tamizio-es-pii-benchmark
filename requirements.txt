@@ -1,0 +1,8 @@
+faker==40.63.0
+# engines (optional, one per runner)
+presidio-analyzer==2.2.366
+# es_core_news_md 3.8.0: https://github.com/explosion/spacy-models/releases/download/es_core_news_md-3.8.0/es_core_news_md-3.8.0-py3-none-any.whl
+gliner==0.2.30
+transformers==5.22.2
+torch
+huggingface_hub

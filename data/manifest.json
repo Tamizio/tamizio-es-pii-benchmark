@@ -1,0 +1,41 @@
+{
+  "name": "tamizio-es-pii",
+  "version": "0.1.0",
+  "split": "dev",
+  "lang": "es",
+  "file": "es-v0.1.jsonl",
+  "generator": "tamizio_bench.generate (Faker es_ES names + checksum-valid generated identifiers)",
+  "faker_version": "40.63.0",
+  "seed": 20261202,
+  "n_docs": 2000,
+  "n_spans": 6292,
+  "spans_per_type": {
+    "ADDRESS": 647,
+    "CREDIT_CARD": 211,
+    "DATE_OF_BIRTH": 235,
+    "DNI": 623,
+    "EMAIL": 545,
+    "IBAN": 417,
+    "NIE": 304,
+    "NSS": 160,
+    "PERSON": 2223,
+    "PHONE": 927
+  },
+  "domains": {
+    "banca": 229,
+    "ecommerce": 195,
+    "educacion": 88,
+    "formulario": 160,
+    "inmobiliaria": 149,
+    "legal": 189,
+    "mensajeria": 217,
+    "rrhh": 297,
+    "salud": 170,
+    "soporte": 306
+  },
+  "noisy_docs": 194,
+  "n_templates": 70,
+  "sha256": "ffff4e236cc78ae469182caf39419f7aadb5e472fba35fa87430eb304cafb7d1",
+  "offsets": "Python str indices (Unicode code points), end exclusive",
+  "license": "CC BY 4.0 (synthetic data; no real person)"
+}

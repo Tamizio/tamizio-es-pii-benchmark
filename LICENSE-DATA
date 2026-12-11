@@ -1,0 +1,6 @@
+The files in data/ and results/ are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/legalcode
+
+All records are synthetic. No real person's data is included.
+
+Code (tamizio_bench/, engines/) is licensed under the Apache License 2.0 (see LICENSE).
