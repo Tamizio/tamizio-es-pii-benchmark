@@ -1,0 +1,930 @@
+{
+  "manifest": {
+    "name": "tamizio-es-pii",
+    "version": "0.2.0",
+    "split": "test-sealed",
+    "lang": "es",
+    "file": "es-test-v0.2.jsonl",
+    "generator": "gen_v02.py (sealed; Faker multi-locale names + checksum-valid identifiers from tamizio_bench.ids)",
+    "faker_version": "40.63.0",
+    "seed": 544175199,
+    "n_docs": 2000,
+    "n_spans": 7703,
+    "spans_per_type": {
+      "ADDRESS": 740,
+      "CREDIT_CARD": 197,
+      "DATE_OF_BIRTH": 627,
+      "DNI": 758,
+      "EMAIL": 502,
+      "IBAN": 479,
+      "NIE": 428,
+      "NSS": 325,
+      "PERSON": 2719,
+      "PHONE": 928
+    },
+    "domains": {
+      "academia": 72,
+      "alquiler_coches": 125,
+      "asesoria": 114,
+      "autoescuela": 108,
+      "biblioteca": 55,
+      "citas": 100,
+      "deportes": 86,
+      "email": 64,
+      "energia": 31,
+      "extranjeria": 165,
+      "farmacia": 120,
+      "formulario": 48,
+      "funeraria": 56,
+      "guarderia": 66,
+      "mudanzas": 45,
+      "negativos": 85,
+      "reformas": 34,
+      "registro": 82,
+      "seguridad_social": 119,
+      "sms": 36,
+      "tabla": 129,
+      "taller": 32,
+      "trafico": 67,
+      "transcripcion": 85,
+      "whatsapp": 76
+    },
+    "noisy_docs": 151,
+    "n_templates": 43,
+    "sealed_format_share": 0.163,
+    "sha256": "be6924d8bfde2ec68ac85bc0da847e885019398d2d966a0d054a90392a525811",
+    "offsets": "Python str indices (Unicode code points), end exclusive",
+    "frozen_cli_commit": "d53d679",
+    "license": "CC BY 4.0 (synthetic data; no real person)"
+  },
+  "engines": [
+    "rules",
+    "presidio",
+    "gliner"
+  ],
+  "config_sha256": "cf63899bda77651bbe461640653631b75ef1cc481b5253501a04dfcee319368f",
+  "match": "cover",
+  "total": {
+    "labelled": 7703,
+    "found": 7499,
+    "missed": 204,
+    "recall": 0.9735168116318318,
+    "recall_ci95": [
+      0.9696882117393135,
+      0.9768733646109182
+    ],
+    "missed_share": 0.026483188368168247,
+    "missed_ci95": [
+      0.023126635389081763,
+      0.030311788260686392
+    ],
+    "found_type_strict": 7054
+  },
+  "types": {
+    "PERSON": {
+      "labelled": 2719,
+      "found": 2646,
+      "missed": 73,
+      "recall": 0.9731518940787054,
+      "recall_ci95": [
+        0.966376438304252,
+        0.9785922786981475
+      ],
+      "missed_share": 0.026848105921294593,
+      "missed_ci95": [
+        0.021407721301852495,
+        0.03362356169574799
+      ],
+      "found_type_strict": 2365
+    },
+    "PHONE": {
+      "labelled": 928,
+      "found": 928,
+      "missed": 0,
+      "recall": 1.0,
+      "recall_ci95": [
+        0.9958775617411273,
+        1.0
+      ],
+      "missed_share": 0.0,
+      "missed_ci95": [
+        0.0,
+        0.004122438258872693
+      ],
+      "found_type_strict": 867
+    },
+    "DNI": {
+      "labelled": 758,
+      "found": 729,
+      "missed": 29,
+      "recall": 0.9617414248021108,
+      "recall_ci95": [
+        0.9455946063064247,
+        0.9732317345806869
+      ],
+      "missed_share": 0.03825857519788918,
+      "missed_ci95": [
+        0.02676826541931318,
+        0.054405393693575346
+      ],
+      "found_type_strict": 726
+    },
+    "ADDRESS": {
+      "labelled": 740,
+      "found": 640,
+      "missed": 100,
+      "recall": 0.8648648648648649,
+      "recall_ci95": [
+        0.8383406255468557,
+        0.8876205232336059
+      ],
+      "missed_share": 0.13513513513513514,
+      "missed_ci95": [
+        0.11237947676639426,
+        0.16165937445314432
+      ],
+      "found_type_strict": 604
+    },
+    "DATE": {
+      "labelled": 627,
+      "found": 626,
+      "missed": 1,
+      "recall": 0.9984051036682615,
+      "recall_ci95": [
+        0.9910218047365749,
+        0.9997184061372395
+      ],
+      "missed_share": 0.001594896331738437,
+      "missed_ci95": [
+        0.0002815938627604535,
+        0.00897819526342501
+      ],
+      "found_type_strict": 569
+    },
+    "EMAIL": {
+      "labelled": 502,
+      "found": 502,
+      "missed": 0,
+      "recall": 1.0,
+      "recall_ci95": [
+        0.9924058045977653,
+        1.0
+      ],
+      "missed_share": 0.0,
+      "missed_ci95": [
+        0.0,
+        0.007594195402234639
+      ],
+      "found_type_strict": 499
+    },
+    "IBAN": {
+      "labelled": 479,
+      "found": 478,
+      "missed": 1,
+      "recall": 0.9979123173277662,
+      "recall_ci95": [
+        0.9882705334850217,
+        0.999631377641603
+      ],
+      "missed_share": 0.0020876826722338203,
+      "missed_ci95": [
+        0.0003686223583968277,
+        0.011729466514978255
+      ],
+      "found_type_strict": 475
+    },
+    "NIE": {
+      "labelled": 428,
+      "found": 428,
+      "missed": 0,
+      "recall": 1.0,
+      "recall_ci95": [
+        0.9911044694707001,
+        1.0
+      ],
+      "missed_share": 0.0,
+      "missed_ci95": [
+        0.0,
+        0.008895530529299957
+      ],
+      "found_type_strict": 427
+    },
+    "NSS": {
+      "labelled": 325,
+      "found": 325,
+      "missed": 0,
+      "recall": 1.0,
+      "recall_ci95": [
+        0.9883182038713596,
+        1.0
+      ],
+      "missed_share": 0.0,
+      "missed_ci95": [
+        0.0,
+        0.011681796128640447
+      ],
+      "found_type_strict": 325
+    },
+    "CREDIT_CARD": {
+      "labelled": 197,
+      "found": 197,
+      "missed": 0,
+      "recall": 1.0,
+      "recall_ci95": [
+        0.9808731777657199,
+        0.9999999999999999
+      ],
+      "missed_share": 0.0,
+      "missed_ci95": [
+        0.0,
+        0.019126822234279976
+      ],
+      "found_type_strict": 197
+    }
+  },
+  "languages": {
+    "es": {
+      "labelled": 7703,
+      "found": 7499,
+      "missed": 204,
+      "recall": 0.9735168116318318,
+      "recall_ci95": [
+        0.9696882117393135,
+        0.9768733646109182
+      ],
+      "missed_share": 0.026483188368168247,
+      "missed_ci95": [
+        0.023126635389081763,
+        0.030311788260686392
+      ],
+      "found_type_strict": 7054,
+      "texts": 2000,
+      "types": {
+        "PERSON": {
+          "labelled": 2719,
+          "found": 2646,
+          "missed": 73,
+          "recall": 0.9731518940787054,
+          "recall_ci95": [
+            0.966376438304252,
+            0.9785922786981475
+          ],
+          "missed_share": 0.026848105921294593,
+          "missed_ci95": [
+            0.021407721301852495,
+            0.03362356169574799
+          ],
+          "found_type_strict": 2365
+        },
+        "PHONE": {
+          "labelled": 928,
+          "found": 928,
+          "missed": 0,
+          "recall": 1.0,
+          "recall_ci95": [
+            0.9958775617411273,
+            1.0
+          ],
+          "missed_share": 0.0,
+          "missed_ci95": [
+            0.0,
+            0.004122438258872693
+          ],
+          "found_type_strict": 867
+        },
+        "DNI": {
+          "labelled": 758,
+          "found": 729,
+          "missed": 29,
+          "recall": 0.9617414248021108,
+          "recall_ci95": [
+            0.9455946063064247,
+            0.9732317345806869
+          ],
+          "missed_share": 0.03825857519788918,
+          "missed_ci95": [
+            0.02676826541931318,
+            0.054405393693575346
+          ],
+          "found_type_strict": 726
+        },
+        "ADDRESS": {
+          "labelled": 740,
+          "found": 640,
+          "missed": 100,
+          "recall": 0.8648648648648649,
+          "recall_ci95": [
+            0.8383406255468557,
+            0.8876205232336059
+          ],
+          "missed_share": 0.13513513513513514,
+          "missed_ci95": [
+            0.11237947676639426,
+            0.16165937445314432
+          ],
+          "found_type_strict": 604
+        },
+        "DATE": {
+          "labelled": 627,
+          "found": 626,
+          "missed": 1,
+          "recall": 0.9984051036682615,
+          "recall_ci95": [
+            0.9910218047365749,
+            0.9997184061372395
+          ],
+          "missed_share": 0.001594896331738437,
+          "missed_ci95": [
+            0.0002815938627604535,
+            0.00897819526342501
+          ],
+          "found_type_strict": 569
+        },
+        "EMAIL": {
+          "labelled": 502,
+          "found": 502,
+          "missed": 0,
+          "recall": 1.0,
+          "recall_ci95": [
+            0.9924058045977653,
+            1.0
+          ],
+          "missed_share": 0.0,
+          "missed_ci95": [
+            0.0,
+            0.007594195402234639
+          ],
+          "found_type_strict": 499
+        },
+        "IBAN": {
+          "labelled": 479,
+          "found": 478,
+          "missed": 1,
+          "recall": 0.9979123173277662,
+          "recall_ci95": [
+            0.9882705334850217,
+            0.999631377641603
+          ],
+          "missed_share": 0.0020876826722338203,
+          "missed_ci95": [
+            0.0003686223583968277,
+            0.011729466514978255
+          ],
+          "found_type_strict": 475
+        },
+        "NIE": {
+          "labelled": 428,
+          "found": 428,
+          "missed": 0,
+          "recall": 1.0,
+          "recall_ci95": [
+            0.9911044694707001,
+            1.0
+          ],
+          "missed_share": 0.0,
+          "missed_ci95": [
+            0.0,
+            0.008895530529299957
+          ],
+          "found_type_strict": 427
+        },
+        "NSS": {
+          "labelled": 325,
+          "found": 325,
+          "missed": 0,
+          "recall": 1.0,
+          "recall_ci95": [
+            0.9883182038713596,
+            1.0
+          ],
+          "missed_share": 0.0,
+          "missed_ci95": [
+            0.0,
+            0.011681796128640447
+          ],
+          "found_type_strict": 325
+        },
+        "CREDIT_CARD": {
+          "labelled": 197,
+          "found": 197,
+          "missed": 0,
+          "recall": 1.0,
+          "recall_ci95": [
+            0.9808731777657199,
+            0.9999999999999999
+          ],
+          "missed_share": 0.0,
+          "missed_ci95": [
+            0.0,
+            0.019126822234279976
+          ],
+          "found_type_strict": 197
+        }
+      },
+      "precision": 0.7909090909090909,
+      "precision_ci95": [
+        0.7830060114453202,
+        0.7985983704381069
+      ]
+    }
+  },
+  "precision": 0.7909090909090909,
+  "precision_ci95": [
+    0.7830060114453202,
+    0.7985983704381069
+  ],
+  "per_engine": {
+    "rules": {
+      "es": {
+        "PERSON": {
+          "labelled": 2719,
+          "found": 0,
+          "missed": 2719,
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.0014108272329870788
+          ],
+          "missed_share": 1.0,
+          "missed_ci95": [
+            0.9985891727670129,
+            1.0
+          ],
+          "found_type_strict": 0
+        },
+        "PHONE": {
+          "labelled": 928,
+          "found": 893,
+          "missed": 35,
+          "recall": 0.9622844827586207,
+          "recall_ci95": [
+            0.9479994168523453,
+            0.9727580701884815
+          ],
+          "missed_share": 0.03771551724137931,
+          "missed_ci95": [
+            0.027241929811518552,
+            0.05200058314765469
+          ],
+          "found_type_strict": 893
+        },
+        "DNI": {
+          "labelled": 758,
+          "found": 698,
+          "missed": 60,
+          "recall": 0.920844327176781,
+          "recall_ci95": [
+            0.8994339767934728,
+            0.9380106024722089
+          ],
+          "missed_share": 0.079155672823219,
+          "missed_ci95": [
+            0.06198939752779116,
+            0.10056602320652729
+          ],
+          "found_type_strict": 698
+        },
+        "ADDRESS": {
+          "labelled": 740,
+          "found": 439,
+          "missed": 301,
+          "recall": 0.5932432432432433,
+          "recall_ci95": [
+            0.5574570374362785,
+            0.6280663672520618
+          ],
+          "missed_share": 0.40675675675675677,
+          "missed_ci95": [
+            0.3719336327479383,
+            0.44254296256372155
+          ],
+          "found_type_strict": 439
+        },
+        "DATE": {
+          "labelled": 627,
+          "found": 510,
+          "missed": 117,
+          "recall": 0.8133971291866029,
+          "recall_ci95": [
+            0.781027141746877,
+            0.8419503028505775
+          ],
+          "missed_share": 0.18660287081339713,
+          "missed_ci95": [
+            0.1580496971494225,
+            0.21897285825312293
+          ],
+          "found_type_strict": 510
+        },
+        "EMAIL": {
+          "labelled": 502,
+          "found": 495,
+          "missed": 7,
+          "recall": 0.9860557768924303,
+          "recall_ci95": [
+            0.9714997915330263,
+            0.993229357159622
+          ],
+          "missed_share": 0.013944223107569721,
+          "missed_ci95": [
+            0.0067706428403779394,
+            0.02850020846697366
+          ],
+          "found_type_strict": 495
+        },
+        "IBAN": {
+          "labelled": 479,
+          "found": 473,
+          "missed": 6,
+          "recall": 0.9874739039665971,
+          "recall_ci95": [
+            0.9729443028409182,
+            0.9942468763962595
+          ],
+          "missed_share": 0.012526096033402923,
+          "missed_ci95": [
+            0.005753123603740367,
+            0.02705569715908178
+          ],
+          "found_type_strict": 473
+        },
+        "NIE": {
+          "labelled": 428,
+          "found": 418,
+          "missed": 10,
+          "recall": 0.9766355140186916,
+          "recall_ci95": [
+            0.9575308512615661,
+            0.9872603252432135
+          ],
+          "missed_share": 0.02336448598130841,
+          "missed_ci95": [
+            0.012739674756786537,
+            0.042469148738433986
+          ],
+          "found_type_strict": 418
+        },
+        "NSS": {
+          "labelled": 325,
+          "found": 325,
+          "missed": 0,
+          "recall": 1.0,
+          "recall_ci95": [
+            0.9883182038713596,
+            1.0
+          ],
+          "missed_share": 0.0,
+          "missed_ci95": [
+            0.0,
+            0.011681796128640447
+          ],
+          "found_type_strict": 325
+        },
+        "CREDIT_CARD": {
+          "labelled": 197,
+          "found": 196,
+          "missed": 1,
+          "recall": 0.9949238578680203,
+          "recall_ci95": [
+            0.9718117008648325,
+            0.9991033735733167
+          ],
+          "missed_share": 0.005076142131979695,
+          "missed_ci95": [
+            0.0008966264266832783,
+            0.02818829913516746
+          ],
+          "found_type_strict": 196
+        }
+      }
+    },
+    "presidio": {
+      "es": {
+        "PERSON": {
+          "labelled": 2719,
+          "found": 1880,
+          "missed": 839,
+          "recall": 0.6914306730415594,
+          "recall_ci95": [
+            0.6738089694447065,
+            0.7085122254249001
+          ],
+          "missed_share": 0.3085693269584406,
+          "missed_ci95": [
+            0.2914877745750998,
+            0.3261910305552934
+          ],
+          "found_type_strict": 1845
+        },
+        "PHONE": {
+          "labelled": 928,
+          "found": 255,
+          "missed": 673,
+          "recall": 0.27478448275862066,
+          "recall_ci95": [
+            0.2470358710503069,
+            0.3043899685964697
+          ],
+          "missed_share": 0.7252155172413793,
+          "missed_ci95": [
+            0.6956100314035303,
+            0.7529641289496931
+          ],
+          "found_type_strict": 251
+        },
+        "DNI": {
+          "labelled": 758,
+          "found": 535,
+          "missed": 223,
+          "recall": 0.7058047493403694,
+          "recall_ci95": [
+            0.6723928060423063,
+            0.7371412201816634
+          ],
+          "missed_share": 0.2941952506596306,
+          "missed_ci95": [
+            0.2628587798183367,
+            0.32760719395769367
+          ],
+          "found_type_strict": 525
+        },
+        "ADDRESS": {
+          "labelled": 740,
+          "found": 1,
+          "missed": 739,
+          "recall": 0.0013513513513513514,
+          "recall_ci95": [
+            0.00023858653547415704,
+            0.007614510131228571
+          ],
+          "missed_share": 0.9986486486486487,
+          "missed_ci95": [
+            0.9923854898687713,
+            0.9997614134645257
+          ],
+          "found_type_strict": 0
+        },
+        "DATE": {
+          "labelled": 627,
+          "found": 43,
+          "missed": 584,
+          "recall": 0.0685805422647528,
+          "recall_ci95": [
+            0.05131097704090408,
+            0.09110429642672206
+          ],
+          "missed_share": 0.9314194577352473,
+          "missed_ci95": [
+            0.908895703573278,
+            0.948689022959096
+          ],
+          "found_type_strict": 0
+        },
+        "EMAIL": {
+          "labelled": 502,
+          "found": 17,
+          "missed": 485,
+          "recall": 0.03386454183266932,
+          "recall_ci95": [
+            0.021249097123786056,
+            0.05355983404801834
+          ],
+          "missed_share": 0.9661354581673307,
+          "missed_ci95": [
+            0.9464401659519817,
+            0.978750902876214
+          ],
+          "found_type_strict": 0
+        },
+        "IBAN": {
+          "labelled": 479,
+          "found": 361,
+          "missed": 118,
+          "recall": 0.7536534446764092,
+          "recall_ci95": [
+            0.71314939160469,
+            0.7901213933088735
+          ],
+          "missed_share": 0.24634655532359082,
+          "missed_ci95": [
+            0.20987860669112646,
+            0.2868506083953099
+          ],
+          "found_type_strict": 357
+        },
+        "NIE": {
+          "labelled": 428,
+          "found": 289,
+          "missed": 139,
+          "recall": 0.6752336448598131,
+          "recall_ci95": [
+            0.6294802909060643,
+            0.7178694063383401
+          ],
+          "missed_share": 0.3247663551401869,
+          "missed_ci95": [
+            0.28213059366166005,
+            0.37051970909393583
+          ],
+          "found_type_strict": 268
+        },
+        "NSS": {
+          "labelled": 325,
+          "found": 71,
+          "missed": 254,
+          "recall": 0.21846153846153846,
+          "recall_ci95": [
+            0.17696960333021847,
+            0.26653122341298524
+          ],
+          "missed_share": 0.7815384615384615,
+          "missed_ci95": [
+            0.7334687765870148,
+            0.8230303966697815
+          ],
+          "found_type_strict": 0
+        },
+        "CREDIT_CARD": {
+          "labelled": 197,
+          "found": 165,
+          "missed": 32,
+          "recall": 0.8375634517766497,
+          "recall_ci95": [
+            0.779687986933935,
+            0.8825258843495205
+          ],
+          "missed_share": 0.16243654822335024,
+          "missed_ci95": [
+            0.11747411565047938,
+            0.2203120130660649
+          ],
+          "found_type_strict": 165
+        }
+      }
+    },
+    "gliner": {
+      "es": {
+        "PERSON": {
+          "labelled": 2719,
+          "found": 2580,
+          "missed": 139,
+          "recall": 0.948878264067672,
+          "recall_ci95": [
+            0.9399481140066825,
+            0.956541834770176
+          ],
+          "missed_share": 0.05112173593232806,
+          "missed_ci95": [
+            0.04345816522982404,
+            0.06005188599331736
+          ],
+          "found_type_strict": 2408
+        },
+        "PHONE": {
+          "labelled": 928,
+          "found": 911,
+          "missed": 17,
+          "recall": 0.9816810344827587,
+          "recall_ci95": [
+            0.9708591368012836,
+            0.9885315315139835
+          ],
+          "missed_share": 0.018318965517241378,
+          "missed_ci95": [
+            0.0114684684860165,
+            0.029140863198716463
+          ],
+          "found_type_strict": 781
+        },
+        "DNI": {
+          "labelled": 758,
+          "found": 623,
+          "missed": 135,
+          "recall": 0.8218997361477572,
+          "recall_ci95": [
+            0.793060178241351,
+            0.8474930422628068
+          ],
+          "missed_share": 0.17810026385224276,
+          "missed_ci95": [
+            0.15250695773719328,
+            0.20693982175864908
+          ],
+          "found_type_strict": 408
+        },
+        "ADDRESS": {
+          "labelled": 740,
+          "found": 556,
+          "missed": 184,
+          "recall": 0.7513513513513513,
+          "recall_ci95": [
+            0.7189646683674292,
+            0.7811419007924442
+          ],
+          "missed_share": 0.24864864864864866,
+          "missed_ci95": [
+            0.2188580992075559,
+            0.2810353316325707
+          ],
+          "found_type_strict": 553
+        },
+        "DATE": {
+          "labelled": 627,
+          "found": 626,
+          "missed": 1,
+          "recall": 0.9984051036682615,
+          "recall_ci95": [
+            0.9910218047365749,
+            0.9997184061372395
+          ],
+          "missed_share": 0.001594896331738437,
+          "missed_ci95": [
+            0.0002815938627604535,
+            0.00897819526342501
+          ],
+          "found_type_strict": 626
+        },
+        "EMAIL": {
+          "labelled": 502,
+          "found": 400,
+          "missed": 102,
+          "recall": 0.796812749003984,
+          "recall_ci95": [
+            0.759421853330553,
+            0.8296955366497936
+          ],
+          "missed_share": 0.20318725099601595,
+          "missed_ci95": [
+            0.17030446335020638,
+            0.24057814666944688
+          ],
+          "found_type_strict": 400
+        },
+        "IBAN": {
+          "labelled": 479,
+          "found": 430,
+          "missed": 49,
+          "recall": 0.8977035490605428,
+          "recall_ci95": [
+            0.8673250936481293,
+            0.9217537913398038
+          ],
+          "missed_share": 0.1022964509394572,
+          "missed_ci95": [
+            0.0782462086601961,
+            0.1326749063518708
+          ],
+          "found_type_strict": 360
+        },
+        "NIE": {
+          "labelled": 428,
+          "found": 420,
+          "missed": 8,
+          "recall": 0.9813084112149533,
+          "recall_ci95": [
+            0.9635549130084123,
+            0.9904989220895514
+          ],
+          "missed_share": 0.018691588785046728,
+          "missed_ci95": [
+            0.009501077910448645,
+            0.036445086991587765
+          ],
+          "found_type_strict": 387
+        },
+        "NSS": {
+          "labelled": 325,
+          "found": 290,
+          "missed": 35,
+          "recall": 0.8923076923076924,
+          "recall_ci95": [
+            0.8539082552136996,
+            0.9215414124392134
+          ],
+          "missed_share": 0.1076923076923077,
+          "missed_ci95": [
+            0.07845858756078665,
+            0.1460917447863005
+          ],
+          "found_type_strict": 199
+        },
+        "CREDIT_CARD": {
+          "labelled": 197,
+          "found": 196,
+          "missed": 1,
+          "recall": 0.9949238578680203,
+          "recall_ci95": [
+            0.9718117008648325,
+            0.9991033735733167
+          ],
+          "missed_share": 0.005076142131979695,
+          "missed_ci95": [
+            0.0008966264266832783,
+            0.02818829913516746
+          ],
+          "found_type_strict": 195
+        }
+      }
+    }
+  }
+}

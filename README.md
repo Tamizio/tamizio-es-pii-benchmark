@@ -1,11 +1,47 @@
-# Tamizio Spanish PII benchmark (es-v0.1)
+# Tamizio Spanish PII benchmark (es-v0.1, test v0.2)
 
 Per-type recall of free, local PII detectors on Spanish identifiers: DNI, NIE, IBAN, NSS, Spanish phone
 numbers and street addresses, plus names, emails, cards and dates of birth. Every record is synthetic.
 
-## Results
+## Results on test v0.2 (sealed, 12 Dec 2026): the number to quote
 
-Headline: held-out test split, "covered" recall = the value would be fully masked. 95% Wilson CI.
+Test v0.1 below is no longer clean for the Tamizio CLI: we chose GLiNER's threshold (0.3) and wrote the CLI's
+address-joining step while looking at test v0.1 results. So we built a new test split and scored it once:
+
+1. **Froze the CLI first.** Commit `d53d679`, default engines rules + Presidio + GLiNER (threshold 0.3), recorded
+   before any v0.2 data existed. The run script refused to start unless the CLI was at that commit with a clean tree
+   and the data matched its sha256.
+2. **Built test v0.2 apart from the CLI work** (`tamizio_bench/gen_v02.py`, seed 544175199): 2,000 documents, 7,703
+   spans, 43 new templates across 25 domains (pharmacy, traffic fines, car rental, immigration, funeral, WhatsApp
+   exports, e-mail headers, logs, JSON, call transcripts, tables…), new cities and streets, names from Spain,
+   Catalonia/Basque Country/Galicia, Latin America, Romania, the Maghreb and other EU countries, and 16% of values in
+   formats used in neither earlier split. Nobody working on the CLI saw it.
+3. **Scored it once** on an RTX 2060, with every engine. Nothing was changed after seeing the result.
+
+| Engine (all free, all local) | Test v0.2 recall | Precision |
+|---|---|---|
+| **Tamizio CLI default (rules + Presidio + GLiNER, GPU)** | **97.4 (97.0–97.7)** | 79.1 (78.3–79.9) |
+| Tamizio CLI without a GPU (rules + Presidio) | 82.7 (81.8–83.5) | 90.9 (90.2–91.5) |
+| GLiNER-PII alone (threshold 0.3) | 89.2 (88.5–89.9) | 87.5 |
+| Presidio alone, Spanish config | 69.6 (68.5–70.6) | 80.3 |
+
+Tamizio CLI default, per type: names 97.3, phones 100, DNI 96.2, addresses 86.5, dates of birth 99.8, email 100,
+IBAN 99.8, NIE 100, NSS 100, cards 100. About 1 in 5 of its detections is not a labelled value (precision 79.1%).
+Per type for the engines alone: `results/table-test-v0.2.md`; CLI output: `results/v0.2/`.
+
+**Two GLiNER address numbers, both correct.** Inside the CLI, GLiNER alone masks 75.1% of addresses; run plainly
+(`engines/run_gliner.py`) it masks 54.1%. Same model, labels and threshold. The difference is one CLI step that joins
+address pieces the model splits apart ("Av. X," + "núm. 5," + "1.º 3.ª") and adds a trailing floor or door. Applying
+that step to the plain GLiNER predictions and scoring them with this repo's scorer gives exactly 75.1% (column
+"GLiNER-PII + Tamizio address join"); every other type moves by 0.3 points or less. 54.1% is the model; 75.1% is the
+model plus that step. Presidio also scores differently inside the CLI, because the CLI switches off Presidio's date,
+place and e-mail recognizers and covers those types with its own rules.
+
+Test v0.2 is now spent: any further tuning of the CLI needs a new split.
+
+## Results on test v0.1 (2 Dec 2026)
+
+Held-out test split v0.1, "covered" recall = the value would be fully masked. 95% Wilson CI.
 
 | Engine (all free, all local) | Test recall | Dev recall | Precision (test) |
 |---|---|---|---|
@@ -30,7 +66,10 @@ fully mask it. 95% Wilson interval in brackets; a document-level bootstrap inter
 
 ## Data
 
-Two splits, same format. Report the **test** split; the dev split may be used to tune a detector.
+Three splits, same format. Report **test v0.2**; the dev split may be used to tune a detector.
+
+- `data/es-test-v0.2.jsonl` (sealed test, 12 Dec 2026): 2,000 documents, 7,703 spans, seed 544175199, generator
+  `tamizio_bench/gen_v02.py`, sha256 in `data/manifest-test-v0.2.json`. Scored once, then published.
 
 - `data/es-test-v0.1.jsonl` (held-out test): 2,000 documents, 7,210 spans, seed 20261210, 42 templates and
   test-only surface formats (40% of values) in `tamizio_bench/heldout.py`, none shared with dev. Don't tune on it.
