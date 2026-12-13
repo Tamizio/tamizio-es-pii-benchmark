@@ -1,0 +1,14 @@
+[20:06:36] cli HEAD d53d6798a53a1c318db02d74690ee3e0173331b4 dirty=0
+[20:06:37] data sha256 be6924d8bfde2ec68ac85bc0da847e885019398d2d966a0d054a90392a525811
+[20:06:37] NVIDIA GeForce RTX 2060, 12288 MiB  RAM 15G
+[20:06:37] run 1: default (auto) --per-engine
+[20:14:42] exit 0
+[20:14:42] run 2: rules,presidio (no-GPU default)
+[20:15:54] exit 0
+[20:15:54] run 3: baseline gliner-pii (benchmark runner, threshold 0.3)
+[20:18:24] exit 0
+[20:18:24] run 4: baseline presidio (benchmark runner)
+[20:19:04] exit 0
+[20:19:04] score baselines
+[20:19:22] exit 0
+[20:19:22] DONE
